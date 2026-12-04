@@ -1,0 +1,858 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    /* Typography — Instrument Sans */
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Brand palette — Indigo/Professional */
+    --color-brand-50: #eff6ff;
+    --color-brand-100: #dbeafe;
+    --color-brand-200: #c7d2fe;
+    --color-brand-300: #a5b4fc;
+    --color-brand-400: #818cf8;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #3730a3;
+    --color-brand-700: #312e81;
+    --color-brand-800: #262253;
+    --color-brand-900: #1e1b4b;
+
+    /* Surface / background */
+    --color-surface-50: #f8fafc;
+    --color-surface-100: #f1f5f9;
+    --color-surface-200: #e2e8f0;
+
+    /* Text colors */
+    --color-text-heading: #0f172a;
+    --color-text-body: #334155;
+    --color-text-muted: #64748b;
+
+    /* Semantic colors */
+    --color-success-50: #f0fdf4;
+    --color-success-100: #dcfce7;
+    --color-success-600: #15803d;
+    --color-success-700: #166534;
+
+    --color-warning-50: #fffbeb;
+    --color-warning-100: #fef3c7;
+    --color-warning-600: #d97706;
+    --color-warning-700: #b45309;
+
+    --color-danger-50: #fef2f2;
+    --color-danger-100: #fee2e2;
+    --color-danger-600: #dc2626;
+    --color-danger-700: #b91c1c;
+
+    --color-info-50: #eff6ff;
+    --color-info-100: #dbeafe;
+    --color-info-600: #2563eb;
+    --color-info-700: #1d4ed8;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+}
+
+/* ============================================================
+   TYPOGRAPHY SCALE
+   ============================================================ */
+.text-heading-xs { @apply text-xs font-semibold tracking-tight; color: var(--color-text-heading); }
+.text-heading-sm { @apply text-sm font-semibold tracking-tight; color: var(--color-text-heading); }
+.text-heading-base { @apply text-base font-bold tracking-tight; color: var(--color-text-heading); }
+.text-heading-lg { @apply text-lg font-bold tracking-tight; color: var(--color-text-heading); }
+.text-heading-xl { @apply text-xl font-bold tracking-tight; color: var(--color-text-heading); }
+.text-heading-2xl { @apply text-2xl font-bold tracking-tight; color: var(--color-text-heading); }
+.text-heading-3xl { @apply text-3xl font-bold tracking-tight; color: var(--color-text-heading); }
+
+.text-body-xs { @apply text-xs; color: var(--color-text-body); }
+.text-body-sm { @apply text-sm; color: var(--color-text-body); }
+.text-body-base { @apply text-base; color: var(--color-text-body); }
+.text-body-lg { @apply text-lg; color: var(--color-text-body); }
+
+.text-muted-xs { @apply text-xs; color: var(--color-text-muted); }
+.text-muted-sm { @apply text-sm; color: var(--color-text-muted); }
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.soft-shadow {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+}
+
+.elevated-shadow {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.text-balance {
+    text-wrap: balance;
+}
+
+/* ============================================================
+   LAYOUT HELPERS
+   ============================================================ */
+.page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+.section-header {
+    @apply flex flex-wrap items-center justify-between gap-4 mb-6;
+}
+
+.section-header-mobile {
+    @apply flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-0 mb-6;
+}
+
+.section-title {
+    @apply text-xl font-bold tracking-tight; color: var(--color-text-heading);
+}
+
+.section-subtitle {
+    @apply text-sm; color: var(--color-text-muted);
+}
+
+/* ============================================================
+   FORM SYSTEM
+   ============================================================ */
+.form-section {
+    @apply mb-8;
+}
+
+.form-section-title {
+    @apply flex items-center gap-2 text-xs font-bold tracking-wider mb-3 uppercase;
+    color: var(--color-text-heading);
+}
+
+.form-section-title::before {
+    content: '';
+    @apply w-0.5 h-3 rounded-full;
+    background-color: var(--color-brand-600);
+}
+
+.form-section-description {
+    @apply text-sm text-text-body leading-relaxed mb-6;
+    color: var(--color-text-muted);
+}
+
+.form-field {
+    @apply space-y-1.5 mb-6;
+}
+
+.form-field:last-child {
+    @apply mb-0;
+}
+
+.form-label {
+    @apply flex items-center gap-1.5 text-xs font-bold mb-1.5 uppercase tracking-wider;
+    color: var(--color-text-heading);
+}
+
+.form-required {
+    color: var(--color-danger-600);
+    @apply font-bold ml-0.5;
+}
+
+.form-hint {
+    @apply text-[10px] mt-0.5 italic;
+    color: var(--color-text-muted);
+}
+
+/* Input — generous touch target, clear focus state */
+.input-professional {
+    @apply block w-full rounded-xl px-4 py-3 text-sm;
+    border: 1px solid var(--color-surface-200);
+    background-color: #ffffff;
+    color: var(--color-text-body);
+}
+.input-professional::placeholder {
+    color: var(--color-text-muted);
+}
+.input-professional:focus {
+    @apply outline-none;
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-color: var(--color-brand-500);
+}
+.input-professional:hover {
+    border-color: var(--color-brand-300);
+}
+.input-professional:disabled {
+    background-color: var(--color-surface-100);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+    border-color: var(--color-surface-200);
+}
+
+/* Select / Combo box */
+.select-professional {
+    @apply block w-full rounded-xl px-4 py-3 text-sm appearance-none cursor-pointer;
+    border: 1px solid var(--color-surface-200);
+    background-color: #ffffff;
+    color: var(--color-text-body);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+.select-professional:focus {
+    @apply outline-none;
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-color: var(--color-brand-500);
+}
+.select-professional:hover {
+    border-color: var(--color-brand-300);
+}
+.select-professional:disabled {
+    background-color: var(--color-surface-100);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+    border-color: var(--color-surface-200);
+}
+
+/* Textarea */
+.textarea-professional {
+    @apply block w-full rounded-xl px-4 py-3 text-sm resize-y min-h-[120px];
+    border: 1px solid var(--color-surface-200);
+    background-color: #ffffff;
+    color: var(--color-text-body);
+}
+.textarea-professional:focus {
+    @apply outline-none;
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-color: var(--color-brand-500);
+}
+.textarea-professional:hover {
+    border-color: var(--color-brand-300);
+}
+.textarea-professional::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* Error states */
+.input-error {
+    border-color: var(--color-danger-600);
+    background-color: var(--color-danger-50);
+}
+
+.select-error {
+    border-color: var(--color-danger-600);
+    background-color: var(--color-danger-50);
+}
+
+.textarea-error {
+    border-color: var(--color-danger-600);
+    background-color: var(--color-danger-50);
+}
+
+/* Error message */
+.form-error {
+    @apply text-xs font-medium mt-2 flex items-center gap-2;
+    color: var(--color-danger-600);
+}
+
+.form-error svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+/* Form actions */
+.form-actions {
+    @apply pt-6 border-t mt-10 flex flex-col sm:flex-row gap-3;
+    border-color: var(--color-surface-200);
+}
+
+.form-actions-primary {
+    @apply flex-1 sm:w-auto;
+}
+
+.form-actions-secondary {
+    @apply flex-1 sm:w-auto;
+}
+
+/* Checkbox / Radio */
+.form-checkbox-label {
+    @apply flex items-center gap-2.5 text-sm cursor-pointer select-none;
+    color: var(--color-text-body);
+}
+
+.form-checkbox {
+    @apply w-5 h-5 rounded transition-all duration-200 cursor-pointer;
+    border: 1px solid var(--color-surface-200);
+    color: var(--color-brand-600);
+}
+.form-checkbox:focus {
+    @apply outline-none;
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+    border-color: var(--color-brand-600);
+}
+.form-checkbox:checked {
+    background-color: var(--color-brand-600);
+    border-color: var(--color-brand-600);
+}
+
+/* File input upload zone */
+.file-label {
+    @apply block w-full rounded-xl px-4 py-6 text-sm text-center cursor-pointer transition-colors duration-200;
+    border: 2px dashed var(--color-surface-200);
+    background-color: var(--color-surface-50);
+    color: var(--color-text-muted);
+}
+.file-label::-webkit-file-upload-button {
+    @apply mr-4 py-2 px-4 rounded-lg text-sm font-semibold border-0;
+    background-color: var(--color-brand-50);
+    color: var(--color-brand-700);
+    cursor: pointer;
+}
+.file-label:hover {
+    border-color: var(--color-brand-400);
+    background-color: var(--color-brand-50);
+}
+
+/* ============================================================
+   BUTTON SYSTEM — Professional & Consistent
+   ============================================================ */
+.btn-base {
+    @apply inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold;
+    gap: 0.5rem;
+    border: none;
+    cursor: pointer;
+    @apply transition-all duration-200 active:scale-95 disabled:opacity-60 disabled:pointer-events-none;
+    @apply outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn-base svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+.btn-brand {
+    @apply inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold;
+    gap: 0.5rem;
+    border: none;
+    cursor: pointer;
+    @apply transition-all duration-200 active:scale-95 disabled:opacity-60 disabled:pointer-events-none;
+    @apply outline-none focus:ring-2 focus:ring-offset-2;
+    color: #ffffff;
+    background-color: var(--color-brand-600);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+}
+.btn-brand:hover {
+    background-color: var(--color-brand-700);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+.btn-brand:focus {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+}
+.btn-brand svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+.btn-outline {
+    @apply inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold;
+    gap: 0.5rem;
+    border: none;
+    cursor: pointer;
+    @apply transition-all duration-200 active:scale-95 disabled:opacity-60 disabled:pointer-events-none;
+    @apply outline-none focus:ring-2 focus:ring-offset-2;
+    color: var(--color-text-body);
+    background-color: #ffffff;
+    border: 1px solid var(--color-surface-200);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+}
+.btn-outline:hover {
+    background-color: var(--color-brand-50);
+    color: var(--color-brand-700);
+    border-color: var(--color-brand-300);
+}
+.btn-outline:focus {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+}
+.btn-outline svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+.btn-ghost {
+    @apply inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold;
+    gap: 0.5rem;
+    border: none;
+    cursor: pointer;
+    @apply transition-all duration-200 active:scale-95 disabled:opacity-60 disabled:pointer-events-none;
+    @apply outline-none focus:ring-2 focus:ring-offset-2;
+    color: var(--color-text-body);
+    background-color: transparent;
+}
+.btn-ghost:hover {
+    background-color: var(--color-surface-100);
+    color: var(--color-text-heading);
+}
+.btn-ghost:focus {
+    outline: 2px solid var(--color-surface-200);
+    outline-offset: 2px;
+}
+.btn-ghost svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+.btn-icon {
+    @apply inline-flex items-center justify-center rounded-lg p-2.5;
+    @apply transition-all duration-200 active:scale-95;
+    @apply outline-none focus:ring-2 focus:ring-offset-2;
+    color: var(--color-text-body);
+    background-color: transparent;
+}
+.btn-icon:hover {
+    background-color: var(--color-surface-100);
+    color: var(--color-brand-600);
+}
+.btn-icon:focus {
+    outline: 2px solid var(--color-surface-200);
+    outline-offset: 2px;
+}
+.btn-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+}
+
+.btn-icon-brand {
+    @apply inline-flex items-center justify-center rounded-lg p-2.5;
+    @apply transition-all duration-200 active:scale-95;
+    @apply outline-none focus:ring-2 focus:ring-offset-2;
+    color: #ffffff;
+    background-color: var(--color-brand-600);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+}
+.btn-icon-brand:hover {
+    background-color: var(--color-brand-700);
+}
+.btn-icon-brand:focus {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+}
+.btn-icon-brand svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+}
+
+.btn-icon-danger {
+    @apply inline-flex items-center justify-center rounded-lg p-2.5;
+    @apply transition-all duration-200 active:scale-95;
+    @apply outline-none focus:ring-2 focus:ring-offset-2;
+    color: var(--color-danger-600);
+    background-color: transparent;
+}
+.btn-icon-danger:hover {
+    background-color: var(--color-danger-50);
+    color: var(--color-danger-700);
+}
+.btn-icon-danger:focus {
+    outline: 2px solid var(--color-danger-200);
+    outline-offset: 2px;
+}
+.btn-icon-danger svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+}
+
+/* WhatsApp button — brand green */
+.whatsapp-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold;
+    color: #ffffff;
+    background-color: #25d366;
+    box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.2);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+.whatsapp-btn:hover {
+    background-color: #1ebe5a;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px -4px rgb(0 0 0 / 0.15);
+}
+.whatsapp-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+}
+
+/* WhatsApp FAB */
+.whatsapp-fab {
+    @apply fixed bottom-6 right-6 z-40 flex items-center justify-center w-14 h-14 rounded-full;
+    color: #ffffff;
+    background-color: #25d366;
+    box-shadow: 0 6px 16px -4px rgb(0 0 0 / 0.25);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
+    border: none;
+}
+.whatsapp-fab:hover {
+    background-color: #1ebe5a;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 20px -4px rgb(0 0 0 / 0.2);
+}
+.whatsapp-fab svg {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+@media (max-width: 640px) {
+    .whatsapp-fab {
+        @apply bottom-5 right-5 w-12 h-12;
+    }
+}
+
+/* Mobile button — full width on small screens */
+.btn-mobile-full {
+    @apply w-full sm:w-auto;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card-professional {
+    @apply rounded-xl border border-surface-200 bg-white;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+}
+
+.card-hover {
+    @apply rounded-xl border border-surface-200 bg-white;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.card-hover:hover {
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+.card-elevated {
+    @apply rounded-xl border border-surface-100 bg-white;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+}
+
+/* ============================================================
+   BADGE SYSTEM — Consistent & Professional
+   ============================================================ */
+.badge-base {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold leading-none;
+}
+
+.badge-available {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold leading-none text-white;
+    background-color: var(--color-success-600);
+}
+
+.badge-limited {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold leading-none text-white;
+    background-color: var(--color-warning-600);
+}
+
+.badge-unavailable {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold leading-none;
+    color: var(--color-text-heading);
+    background-color: var(--color-surface-200);
+}
+
+.badge-pending {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold leading-none text-white;
+    background-color: var(--color-warning-600);
+}
+
+.badge-approved {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold leading-none text-white;
+    background-color: var(--color-success-600);
+}
+
+.badge-rejected {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold leading-none text-white;
+    background-color: var(--color-danger-600);
+}
+
+.badge-active {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold leading-none text-white;
+    background-color: var(--color-success-600);
+}
+
+.badge-inactive {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold leading-none;
+    color: var(--color-text-heading);
+    background-color: var(--color-surface-200);
+}
+
+/* ============================================================
+   STATS CARDS
+   ============================================================ */
+.stat-card {
+    @apply rounded-xl border border-surface-200 bg-white p-5;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+}
+
+.stat-card-icon {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center;
+}
+
+/* ============================================================
+   EMPTY STATES
+   ============================================================ */
+.empty-state {
+    @apply rounded-xl border border-surface-200 bg-white p-12 text-center;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+}
+
+.empty-state-icon {
+    @apply w-16 h-16 mx-auto rounded-xl bg-surface-100 flex items-center justify-center mb-4;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.table-responsive {
+    @apply overflow-x-auto;
+}
+
+.table-card {
+    @apply rounded-xl border border-surface-200 bg-white overflow-hidden;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+}
+
+.table-header {
+    @apply text-xs font-medium uppercase border-b bg-surface-50;
+    color: var(--color-text-muted);
+    border-color: var(--color-surface-200);
+}
+
+.table-row {
+    @apply hover:bg-surface-50 transition-colors;
+}
+
+/* Mobile table — horizontal scroll with shadow indicator */
+.table-mobile {
+    @apply overflow-x-auto;
+    position: relative;
+}
+
+.table-mobile::before,
+.table-mobile::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 40px;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+.table-mobile::before {
+    left: 0;
+    background: linear-gradient(to right, #ffffff 0%, rgba(255,255,255,0) 100%);
+    box-shadow: -4px 0 6px -4px rgb(0 0 0 / 0.1);
+}
+.table-mobile::after {
+    right: 0;
+    background: linear-gradient(to left, #ffffff 0%, rgba(255,255,255,0) 100%);
+    box-shadow: 4px 0 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* ============================================================
+   ADMIN LAYOUT
+   ============================================================ */
+.admin-sidebar {
+    @apply w-full md:w-72 bg-white text-text-body flex-shrink-0 sticky top-0 h-screen;
+    border-right: 1px solid var(--color-surface-200);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+}
+
+.admin-nav-link {
+    @apply block px-3 py-2.5 rounded-lg text-sm transition-colors;
+}
+
+.admin-main {
+    @apply flex-1 p-4 sm:p-6 lg:p-8 max-w-none w-full;
+}
+
+/* ============================================================
+   ALERTS / NOTIFICATIONS
+   ============================================================ */
+.alert-success {
+    @apply p-4 rounded-lg text-sm font-medium flex items-center gap-2 border;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+    border-color: var(--color-success-100);
+    background-color: var(--color-success-50);
+    color: var(--color-success-700);
+}
+
+.alert-danger {
+    @apply p-4 rounded-lg text-sm font-medium flex items-center gap-2 border;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+    border-color: var(--color-danger-100);
+    background-color: var(--color-danger-50);
+    color: var(--color-danger-700);
+}
+
+.alert-info {
+    @apply p-4 rounded-lg text-sm font-medium flex items-center gap-2 border;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+    border-color: var(--color-info-100);
+    background-color: var(--color-info-50);
+    color: var(--color-info-700);
+}
+
+.alert-warning {
+    @apply p-4 rounded-lg text-sm font-medium flex items-center gap-2 border;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+    border-color: var(--color-warning-100);
+    background-color: var(--color-warning-50);
+    color: var(--color-warning-700);
+}
+
+/* ============================================================
+   RESPONSIVE LAYOUT — Mobile-first professional polish
+   ============================================================ */
+
+/* Mobile grid — force single column on small screens */
+.grid-mobile-1 {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.grid-mobile-2 {
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4;
+}
+
+/* Mobile hero image */
+.hero-image-mobile {
+    @apply aspect-[4/3] sm:aspect-[3/2] lg:aspect-[16/10] rounded-xl overflow-hidden;
+}
+
+/* Mobile text */
+.text-mobile-sm {
+    @apply text-sm sm:text-base;
+}
+
+/* Mobile image */
+.img-contain-mobile {
+    @apply object-cover sm:object-cover;
+}
+
+/* Mobile nav link — better touch target */
+.nav-link-mobile {
+    @apply block px-3 py-2.5 rounded-lg text-sm transition-colors;
+}
+
+/* Mobile pagination — center and compact */
+.pagination-mobile {
+    @apply flex justify-center gap-2 mt-6 sm:mt-8;
+}
+
+/* Mobile empty state */
+.empty-mobile {
+    @apply p-6 sm:p-10 text-center;
+}
+
+/* Ensure images don't break layout on mobile */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Prevent horizontal overflow on mobile */
+@media (max-width: 640px) {
+    body {
+        overflow-x: clip;
+    }
+    .grid-mobile-1 {
+        grid-template-columns: 1fr;
+    }
+    .grid-mobile-2 {
+        grid-template-columns: 1fr;
+    }
+    .table-mobile {
+        -webkit-overflow-scrolling: touch;
+    }
+    .btn-mobile-full {
+        width: 100%;
+    }
+    .page-container {
+        @apply px-4;
+    }
+    main {
+        padding-bottom: 5rem; /* Space for WhatsApp FAB */
+    }
+}
+
+/* Desktop section padding */
+@media (min-width: 641px) {
+    main {
+        padding-bottom: 2rem;
+    }
+}
+
+/* Professional table mobile rows — card-like on very small screens */
+@media (max-width: 480px) {
+    .table-mobile table {
+        font-size: 0.875rem;
+    }
+    .table-mobile th,
+    .table-mobile td {
+        @apply px-3 py-3;
+    }
+}
+
+/* Subtle entrance animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.35s ease both;
+}
